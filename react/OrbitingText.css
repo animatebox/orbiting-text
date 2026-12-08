@@ -1,0 +1,88 @@
+/**
+ * AnimateBox.dev — Orbiting Text
+ * https://animatebox.dev
+ *
+ * Circular word ring. Theme via --ab-orbit-* variables.
+ * Default visual system: DM Sans, near-black / white, solid backgrounds.
+ */
+
+.ab-orbiting-text {
+  --ab-orbit-color: #f3f1ec;
+  --ab-orbit-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-orbit-size: 24px;
+  --ab-orbit-weight: 700;
+  --ab-orbit-tracking: 0.02em;
+  --ab-orbit-diameter: 320px;
+
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: var(--ab-orbit-diameter);
+  min-height: var(--ab-orbit-diameter);
+  overflow: hidden;
+  color: var(--ab-orbit-color);
+  font-family: var(--ab-orbit-font);
+  font-size: var(--ab-orbit-size);
+  font-weight: var(--ab-orbit-weight);
+  letter-spacing: var(--ab-orbit-tracking);
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ab-orbiting-text__ring {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--ab-orbit-ring, var(--ab-orbit-diameter));
+  height: var(--ab-orbit-ring, var(--ab-orbit-diameter));
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ab-orbiting-text[data-interactive="false"] .ab-orbiting-text__ring {
+  cursor: default;
+}
+
+.ab-orbiting-text__spin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  color: inherit;
+  text-align: center;
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ab-orbiting-text__letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-block;
+  line-height: 1;
+  white-space: pre;
+}
+
+.ab-orbiting-text__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.ab-orbiting-text[data-reduced="true"] .ab-orbiting-text__spin {
+  will-change: auto;
+}
